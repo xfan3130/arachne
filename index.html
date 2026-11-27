@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-content="meta.title">ARACHNE by Team OrbWeaver: impact sensing for CubeSat panels</title>
+  <meta name="description" data-content="meta.description" content="ARACHNE is a low-cost kit of piezoelectric sensors bonded inside one CubeSat panel. It detects and locates small debris hits. A Conrad Challenge entry by Team OrbWeaver.">
+  <meta name="theme-color" content="#090c11">
+  <link rel="icon" href="images/orbweaver-icon-sky.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <script src="intro.js"></script>
+  <a class="skip-link" href="#main" data-content="nav.skip">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="nav__brand" href="#home">
+        <img class="nav__mark" src="images/orbweaver-icon-for-dark-sites.svg" width="30" height="30" alt="">
+        <span class="nav__name" data-content="nav.brand"><img src="images/arachne-wordmark-for-dark-sites-nav.svg" width="113" height="20" alt="ARACHNE"></span>
+        <span class="nav__team" data-content="nav.team">by OrbWeaver</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span data-content="nav.menu">Menu</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg>
+      </button>
+
+      <div class="nav__panel" id="nav-links">
+        <ul class="nav__links">
+          <li><a href="#problem" data-content="nav.problem">Problem</a></li>
+          <li><a href="#how" data-content="nav.how">How it works</a></li>
+          <li><a href="#progress" data-content="nav.progress">Progress</a></li>
+          <li><a href="#why" data-content="nav.why">Why ARACHNE</a></li>
+          <li><a href="#team" data-content="nav.teamlink">Team</a></li>
+          <li><a href="#sources" data-content="nav.sources">Sources</a></li>
+        </ul>
+        <a class="btn btn--primary btn--small" href="#video" data-content="nav.cta">Watch the video</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Home -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__stage" data-photo-frame>
+      <!-- Full-bleed background photo. Loads first (it is the largest thing on the first screen),
+           so it is not lazy. Update width/height to the real image size. -->
+      <div class="hero__bg">
+        <img class="hero__photo" data-photo src="images/hero-earth-1920.jpg" width="1920" height="1078"
+             srcset="images/hero-earth-1280.jpg 1280w, images/hero-earth-1920.jpg 1920w, images/hero-earth-2560.jpg 2560w"
+             alt="Earth's curved horizon seen from orbit, with a thin blue line of atmosphere above sunlit land and black space overhead." data-content="hero.image_alt"
+             sizes="100vw" fetchpriority="high" decoding="async">
+      </div>
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title" id="hero-title" data-content="hero.title"><picture><source media="(max-width: 899px)" srcset="images/arachne-wordmark-for-dark-sites-small.svg"><img src="images/arachne-wordmark-for-dark-sites.svg" width="634" height="112" alt="ARACHNE" fetchpriority="high"></picture></h1>
+          <p class="hero__tagline" data-content="hero.tagline">Counting the debris too small to track.</p>
+          <p class="hero__summary" data-content="hero.summary">ARACHNE is a low-cost kit of <mark class="check">[CHECK: 4 or 6]</mark> piezoelectric sensors bonded inside one CubeSat panel. It detects small particle hits, finds where each one struck, and sends a short record to the ground.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#video" data-content="hero.cta_primary">Watch the video</a>
+            <a class="btn btn--ghost" href="#how" data-content="hero.cta_secondary">See how it works</a>
+          </div>
+          <p class="hero__context" data-content="hero.context">Conrad Challenge · Aerospace and Aviation · Team OrbWeaver</p>
+        </div>
+
+        <figure class="hero__visual">
+          <!-- The panel drawing. script.js animates it. Each .sensor circle is one sensor:
+               add or remove circles here to show 4 or 6 sensors. -->
+          <svg class="panel" id="panel" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="panel-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" />
+              </pattern>
+              <clipPath id="panel-clip"><rect x="8" y="8" width="384" height="384" rx="6" /></clipPath>
+            </defs>
+            <rect class="panel__body" x="8" y="8" width="384" height="384" rx="6" />
+            <rect class="panel__grid" x="8" y="8" width="384" height="384" rx="6" fill="url(#panel-grid)" />
+            <g class="panel__holes">
+              <circle cx="24" cy="24" r="3" /><circle cx="376" cy="24" r="3" />
+              <circle cx="376" cy="376" r="3" /><circle cx="24" cy="376" r="3" />
+            </g>
+            <g class="panel__web" id="panel-web"></g>
+            <g class="panel__waves" id="panel-waves" clip-path="url(#panel-clip)"></g>
+            <g class="panel__strands" id="panel-strands"></g>
+            <g class="panel__sensors" id="panel-sensors">
+              <circle class="sensor" cx="72" cy="72" r="9" />
+              <circle class="sensor" cx="328" cy="72" r="9" />
+              <circle class="sensor" cx="328" cy="328" r="9" />
+              <circle class="sensor" cx="72" cy="328" r="9" />
+            </g>
+            <g class="panel__hit" id="panel-hit">
+              <circle class="hit__flash" r="14" />
+              <circle class="hit__core" r="4" />
+              <path class="hit__cross" d="M-22 0H-9M9 0H22M0 -22V-9M0 9V22" />
+            </g>
+          </svg>
+          <button class="panel__toggle" type="button" hidden>
+            <svg class="panel__toggle-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" /></svg>
+            <svg class="panel__toggle-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>
+            <span class="panel__toggle-pause" data-content="hero.pause">Pause animation</span>
+            <span class="panel__toggle-play" data-content="hero.play">Play animation</span>
+          </button>
+          <figcaption class="sr-only" data-content="hero.visual_alt">Animated drawing of an ARACHNE panel seen face-on. A particle strikes, vibration waves spread across the panel, each sensor lights as the wave reaches it, and lines from the sensors meet at the hit.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap hero__credit-row">
+        <a class="photo-credit photo-credit--on-photo" href="#src-7" data-content="hero.image_credit">Image: <mark class="check">[CHECK: who took or published hero-earth.jpg]</mark></a>
+      </div>
+      </div>
+
+      <div class="wrap video" id="video">
+        <div class="video__text">
+          <h2 class="video__title" data-content="video.title">Innovation Video</h2>
+          <p class="video__intro" data-content="video.intro">Team OrbWeaver explains the problem and how ARACHNE works.</p>
+        </div>
+        <!-- Paste the YouTube video ID (the part after watch?v=) into data-video-id. -->
+        <div class="video__frame" data-video-id="">
+          <p class="placeholder__label video__placeholder" data-content="video.placeholder">Our Innovation Video will play here. <mark class="check">[CHECK: add the YouTube link]</mark></p>
+          <button class="video__play" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+            <span data-content="video.play">Play the Innovation Video</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Problem -->
+    <section class="section section--alt" id="problem" aria-labelledby="problem-title">
+      <div class="wrap split">
+        <div class="split__lead">
+          <h2 id="problem-title" data-content="problem.title">Millions of particles below the tracking limit</h2>
+          <p class="lede" data-content="problem.body">Particles this small are too tiny to be tracked from the ground. Ground radar counts debris only down to about 2 mm, and the public catalog tracks objects above about 10 cm in low Earth orbit.<a class="cite" href="#src-2">[2]</a> Most satellites carry no impact sensor, so the hits they take go unrecorded. <mark class="check">[CHECK: At orbital speeds, even millimetre-sized particles can damage a satellite.]</mark></p>
+        </div>
+      </div>
+
+      <div class="wrap evidence">
+          <figure class="scale" aria-labelledby="scale-title">
+            <figcaption class="scale__title" id="scale-title" data-content="problem.scale_title">Debris size and what can see it</figcaption>
+            <div class="scale__rows">
+              <div class="scale__row scale__row--band">
+                <p class="scale__label" data-content="problem.scale_band">About <span class="count">230</span> million objects from 1 mm to 1 cm, as estimated by ESA<a class="cite" href="#src-1">[1]</a></p>
+                <p class="scale__check" data-content="problem.scale_check"><mark class="check">[CHECK: ESA's statistics page, updated May 2025, lists about 140 million for this size range.]</mark></p>
+                <div class="scale__track"><span class="scale__bar" style="--from: 0; --to: 41.67"></span></div>
+              </div>
+              <div class="scale__row">
+                <p class="scale__label" data-content="problem.scale_radar">Counted by ground radar from about 2 mm</p>
+                <div class="scale__track"><span class="scale__bar" style="--from: 12.54; --to: 100"></span></div>
+              </div>
+              <div class="scale__row">
+                <p class="scale__label" data-content="problem.scale_catalog">Tracked in the public catalog above about 10 cm</p>
+                <div class="scale__track"><span class="scale__bar" style="--from: 83.33; --to: 100"></span></div>
+              </div>
+            </div>
+            <!-- Log scale: 1 mm = 0%, 2 mm = 12.54%, 1 cm = 41.67%, 10 cm = 83.33% -->
+            <div class="scale__axis" aria-hidden="true">
+              <span style="--at: 0" data-content="problem.tick_1mm">1 mm</span>
+              <span style="--at: 12.54" data-content="problem.tick_2mm">2 mm</span>
+              <span style="--at: 41.67" data-content="problem.tick_1cm">1 cm</span>
+              <span style="--at: 83.33" data-content="problem.tick_10cm">10 cm</span>
+            </div>
+          </figure>
+
+          <figure class="photo" data-photo-frame>
+            <!-- Update width/height to the real image size. -->
+            <div class="photo__frame">
+              <img class="photo__img" data-photo src="images/debris-impact-960.jpg" width="1280" height="854" loading="lazy" decoding="async"
+                   srcset="images/debris-impact-640.jpg 640w, images/debris-impact-960.jpg 960w, images/debris-impact-1280.jpg 1280w"
+                   sizes="(min-width: 1024px) 40vw, 100vw"
+                   alt="Close-up of a spacecraft window with a small pit and fine cracks spreading out from it like a star." data-content="problem.image_alt">
+            </div>
+            <figcaption class="photo__caption">
+              <span data-content="problem.image_caption">A small debris strike left this pit and cracks in a spacecraft window. <mark class="check">[CHECK: which spacecraft, and when]</mark></span>
+              <a class="photo-credit" href="#src-8" data-content="problem.image_credit">Image: <mark class="check">[CHECK: who took or published debris-impact.jpg]</mark></a>
+            </figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <!-- 3. How It Works -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="how-title" data-content="how.title">How ARACHNE finds a hit</h2>
+          <p class="lede" data-content="how.intro">ARACHNE turns a vibration in the panel into a located, checked record. It takes four steps.</p>
+        </header>
+
+        <figure class="banner" data-photo-frame>
+          <!-- Update width/height to the real image size. -->
+          <div class="banner__frame">
+            <img class="banner__img" data-photo src="images/cubesat-deploy-1280.jpg" width="1920" height="1278" loading="lazy" decoding="async"
+                 srcset="images/cubesat-deploy-768.jpg 768w, images/cubesat-deploy-1280.jpg 1280w, images/cubesat-deploy-1920.jpg 1920w"
+                 sizes="(min-width: 1344px) 1280px, calc(100vw - 48px)"
+                 alt="A small CubeSat with solar panels drifting away from its deployer against black space." data-content="how.image_alt">
+          </div>
+          <figcaption class="banner__credit">
+            <a class="photo-credit" href="#src-9" data-content="how.image_credit">Image: <mark class="check">[CHECK: who took or published cubesat-deploy.jpg]</mark></a>
+          </figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li class="step">
+            <svg class="mini" viewBox="0 0 120 120" aria-hidden="true">
+              <rect class="mini__panel" x="4" y="4" width="112" height="112" rx="3" />
+              <g class="mini__sensors"><circle cx="24" cy="24" r="4" /><circle cx="96" cy="24" r="4" /><circle cx="96" cy="96" r="4" /><circle cx="24" cy="96" r="4" /></g>
+              <path class="mini__path" d="M120 -6L78 44" />
+              <circle class="mini__hit" cx="78" cy="46" r="4" />
+            </svg>
+            <h3 class="step__title" data-content="how.step1_title">Hit</h3>
+            <p data-content="how.step1">A tiny particle strikes the CubeSat panel.</p>
+          </li>
+          <li class="step">
+            <svg class="mini" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><clipPath id="mini-clip"><rect x="4" y="4" width="112" height="112" rx="3" /></clipPath></defs>
+              <rect class="mini__panel" x="4" y="4" width="112" height="112" rx="3" />
+              <g class="mini__waves" clip-path="url(#mini-clip)"><circle cx="78" cy="46" r="18" /><circle cx="78" cy="46" r="36" /><circle cx="78" cy="46" r="56" /></g>
+              <g class="mini__sensors"><circle class="is-lit" cx="96" cy="24" r="4" /><circle cx="24" cy="24" r="4" /><circle cx="96" cy="96" r="4" /><circle cx="24" cy="96" r="4" /></g>
+              <circle class="mini__hit" cx="78" cy="46" r="4" />
+            </svg>
+            <h3 class="step__title" data-content="how.step2_title">Waves</h3>
+            <p data-content="how.step2">The impact sends vibration waves across the panel. They reach each of the <mark class="check">[CHECK: 4 or 6]</mark> piezoelectric sensors bonded inside it at slightly different times.</p>
+          </li>
+          <li class="step">
+            <svg class="mini" viewBox="0 0 120 120" aria-hidden="true">
+              <rect class="mini__panel" x="4" y="4" width="112" height="112" rx="3" />
+              <g class="mini__strands"><path d="M24 24L78 46M96 24L78 46M96 96L78 46M24 96L78 46" /></g>
+              <g class="mini__sensors"><circle class="is-lit" cx="24" cy="24" r="4" /><circle class="is-lit" cx="96" cy="24" r="4" /><circle class="is-lit" cx="96" cy="96" r="4" /><circle class="is-lit" cx="24" cy="96" r="4" /></g>
+              <path class="mini__cross" d="M60 46h10M86 46h10M78 28v10M78 54v10" />
+              <circle class="mini__hit" cx="78" cy="46" r="4" />
+            </svg>
+            <h3 class="step__title" data-content="how.step3_title">Locate</h3>
+            <p data-content="how.step3">The differences in arrival time between the sensors show where the hit landed. A hit near one corner reaches that corner's sensor first.</p>
+          </li>
+          <li class="step">
+            <svg class="mini" viewBox="0 0 120 120" aria-hidden="true">
+              <rect class="mini__panel" x="4" y="4" width="112" height="112" rx="3" />
+              <g class="mini__noise"><path d="M14 70l6-6 6 8 6-10 6 8M40 104l5-4 5 6 5-8 5 6" /></g>
+              <g class="mini__sensors"><circle cx="24" cy="24" r="4" /><circle cx="96" cy="24" r="4" /><circle cx="96" cy="96" r="4" /><circle cx="24" cy="96" r="4" /></g>
+              <path class="mini__send" d="M78 40V-4M71 3l7-7 7 7" />
+              <circle class="mini__hit" cx="78" cy="46" r="4" />
+            </svg>
+            <h3 class="step__title" data-content="how.step4_title">Filter and send</h3>
+            <p data-content="how.step4">Layered checks reject noise, so only real hits are kept. Each event becomes a small summary sent to the ground.</p>
+          </li>
+        </ol>
+
+        <div class="how__detail">
+          <div class="placeholder placeholder--diagram">
+            <svg class="placeholder__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8" cy="8" r="1.5" /><circle cx="16" cy="16" r="1.5" /><path d="M8 8l8 8" /></svg>
+            <p class="placeholder__label" data-content="how.diagram">Diagram placeholder: sensor layout and wave paths on the panel. Add images/diagram-panel.png</p>
+          </div>
+
+          <div class="how__facts">
+            <h3 class="minor-title" data-content="how.checks_title">Layered noise checks</h3>
+            <ol class="checks">
+              <li data-content="how.check1">Hardware filtering</li>
+              <li data-content="how.check2">Multi-sensor timing</li>
+              <li data-content="how.check3">Electrical interference check</li>
+              <li data-content="how.check4">Location check</li>
+              <li data-content="how.check5">Fourier spectrum analysis</li>
+              <li data-content="how.check6">Satellite activity data</li>
+              <li data-content="how.check7"><mark class="check">[CHECK: Machine learning classifier, if used]</mark></li>
+            </ol>
+
+            <h3 class="minor-title" data-content="how.specs_title">Design targets</h3>
+            <dl class="specs">
+              <div><dt data-content="how.spec_mass_label">Mass</dt><dd data-content="how.spec_mass">Under 250 g</dd></div>
+              <div><dt data-content="how.spec_power_label">Power</dt><dd data-content="how.spec_power">Under 1 W</dd></div>
+              <div><dt data-content="how.spec_sensors_label">Sensors</dt><dd data-content="how.spec_sensors"><mark class="check">[CHECK: 4 or 6]</mark> piezoelectric</dd></div>
+              <div><dt data-content="how.spec_fit_label">Fits</dt><dd data-content="how.spec_fit">Inside one CubeSat panel</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Progress -->
+    <section class="section section--alt" id="progress" aria-labelledby="progress-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="progress-title" data-content="progress.title">Prototype progress</h2>
+          <p class="lede" data-content="progress.status"><mark class="check">[CHECK: Describe what you have built and tested so far, with real numbers, or write "In progress."]</mark></p>
+        </header>
+
+        <div class="gallery">
+          <!-- Replace a placeholder with: <img src="images/prototype-panel.jpg" alt="Describe the photo" width="1200" height="900" loading="lazy"> -->
+          <div class="placeholder placeholder--photo gallery__main">
+            <svg class="placeholder__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" /><circle cx="12" cy="13" r="3.5" /><path d="M9 6l1.5-2h3L15 6" /></svg>
+            <p class="placeholder__label" data-content="progress.photo1">Photo placeholder: prototype panel with sensors bonded. Add images/prototype-panel.jpg</p>
+          </div>
+          <div class="placeholder placeholder--photo">
+            <svg class="placeholder__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" /><circle cx="12" cy="13" r="3.5" /><path d="M9 6l1.5-2h3L15 6" /></svg>
+            <p class="placeholder__label" data-content="progress.photo2">Photo placeholder: test setup. Add images/test-setup.jpg</p>
+          </div>
+          <div class="placeholder placeholder--photo">
+            <svg class="placeholder__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 3 12 3-9 2 3h4" /></svg>
+            <p class="placeholder__label" data-content="progress.photo3">Photo placeholder: signal from a test hit. Add images/test-signal.png</p>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="results__head">
+            <h3 class="minor-title" id="results-title" data-content="progress.table_title">Test results</h3>
+            <p class="results__note" data-content="progress.table_note">Result cells stay empty until we have measured values.</p>
+          </div>
+          <div class="table-scroll" role="region" aria-labelledby="results-title" tabindex="0">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col" data-content="progress.col_test">Test</th>
+                  <th scope="col" data-content="progress.col_target">Target</th>
+                  <th scope="col" data-content="progress.col_result">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" data-content="progress.row1_test">Kit mass</th><td data-content="progress.row1_target">Under 250 g</td><td class="empty"></td></tr>
+                <tr><th scope="row" data-content="progress.row2_test">Power draw</th><td data-content="progress.row2_target">Under 1 W</td><td class="empty"></td></tr>
+                <tr><th scope="row" data-content="progress.row3_test">Hit location on the panel</th><td data-content="progress.row3_target"><mark class="check">[CHECK: target]</mark></td><td class="empty"></td></tr>
+                <tr><th scope="row" data-content="progress.row4_test">Noise rejection</th><td data-content="progress.row4_target"><mark class="check">[CHECK: target]</mark></td><td class="empty"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why ARACHNE -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="why-title" data-content="why.title">Built for CubeSat teams, shared with scientists</h2>
+        </header>
+
+        <div class="why">
+          <div class="why__block">
+            <h3 class="minor-title" data-content="why.users_title">Who it is for</h3>
+            <p data-content="why.users">Our first customers are university CubeSat teams. The data is for debris scientists at NASA, ESA and universities.</p>
+          </div>
+
+          <div class="why__block why__block--wide">
+            <h3 class="minor-title" data-content="why.diff_title">How it differs</h3>
+            <p data-content="why.diff">Most satellites carry no impact sensor. ARACHNE is a low-cost kit that fits inside one CubeSat panel, so more small satellites can record the hits they take.</p>
+            <div class="table-scroll" role="region" aria-labelledby="cmp-caption" tabindex="0">
+              <table class="table table--compare">
+                <caption id="cmp-caption" data-content="why.cmp_caption">How small debris is measured today</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-content="why.cmp_col_method">Method</th>
+                    <th scope="col" data-content="why.cmp_col_where">Where the data comes from</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row" data-content="why.cmp_row1_method">Ground tracking</th><td data-content="why.cmp_row1_where">Radar and the public catalog, from Earth<a class="cite" href="#src-2">[2]</a></td></tr>
+                  <tr><th scope="row" data-content="why.cmp_row2_method">Returned spacecraft surfaces</th><td data-content="why.cmp_row2_where">Panels studied after they come back to Earth</td></tr>
+                  <tr><th scope="row" data-content="why.cmp_row3_method">In-space sensors</th><td data-content="why.cmp_row3_where">A few missions: NASA's Space Debris Sensor, ESA's DEBIE, ODIN Space, NRL's LARADO<a class="cite" href="#src-3">[3–6]</a></td></tr>
+                  <tr class="is-ours"><th scope="row" data-content="why.cmp_row4_method">ARACHNE</th><td data-content="why.cmp_row4_where">A sensor kit inside one CubeSat panel</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="why__block">
+            <h3 class="minor-title" data-content="why.open_title">Open data</h3>
+            <p data-content="why.open">Each event summary is pooled with data from many satellites. The combined record is shared openly with debris scientists.</p>
+          </div>
+
+          <div class="why__block">
+            <h3 class="minor-title" data-content="why.money_title">How it is funded</h3>
+            <p data-content="why.money">Revenue comes from kit sales, plus grants and sponsorships. <mark class="check">[CHECK: Add your final revenue model.]</mark></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Team -->
+    <section class="section section--alt" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <header class="section__head">
+          <img class="team__logo" src="images/orbweaver-wordmark-for-dark-sites.svg" width="321" height="44" alt="OrbWeaver" data-content="logo.alt" loading="lazy">
+          <h2 id="team-title" data-content="team.title">Team OrbWeaver</h2>
+          <p class="lede" data-content="team.intro">Two high school students are behind ARACHNE.</p>
+        </header>
+
+        <ul class="team">
+          <li class="member">
+            <h3 class="member__name" data-content="team.m1_name"><mark class="check">[CHECK: Name 1]</mark></h3>
+            <p class="member__role" data-content="team.m1_role"><mark class="check">[CHECK: Role]</mark></p>
+            <p class="member__bio" data-content="team.m1_bio"><mark class="check">[CHECK: One or two sentences on what Name 1 works on, for example the sensor hardware or the signal processing.]</mark></p>
+          </li>
+          <li class="member">
+            <h3 class="member__name" data-content="team.m2_name"><mark class="check">[CHECK: Name 2]</mark></h3>
+            <p class="member__role" data-content="team.m2_role"><mark class="check">[CHECK: Role]</mark></p>
+            <p class="member__bio" data-content="team.m2_bio"><mark class="check">[CHECK: One or two sentences on what Name 2 works on.]</mark></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Sources -->
+    <section class="section section--sources" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <h2 id="sources-title" data-content="sources.title">Sources</h2>
+        <ol class="sources">
+          <li id="src-1" data-content="sources.1">ESA Space Debris Office. <cite>Space Environment Statistics</cite>. <a href="https://sdup.esoc.esa.int/discosweb/statistics/">sdup.esoc.esa.int</a></li>
+          <li id="src-2" data-content="sources.2">NASA Orbital Debris Program Office. <cite>Radar Measurements</cite>. <a href="https://orbitaldebris.jsc.nasa.gov/measurements/radar.html">orbitaldebris.jsc.nasa.gov</a></li>
+          <li id="src-3" data-content="sources.3">NASA Safety and Mission Assurance. <cite>Space Debris Sensor Waiting for Launch</cite>, 2017.&nbsp;<a href="https://sma.nasa.gov/news/articles/newsitem/2017/02/07/space-debris-sensor-waiting-for-launch">sma.nasa.gov</a></li>
+          <li id="src-4" data-content="sources.4">Azzi and Lemmens. <cite>The space environment particle density in Low Earth Orbit based on two decades of in-situ observation</cite> (DEBIE-1), 2024.&nbsp;<a href="https://arxiv.org/abs/2409.13794">arxiv.org</a></li>
+          <li id="src-5" data-content="sources.5">Space.com. <cite>The UK's ODIN Space just aced its 1st space junk tracking system test in orbit</cite>, 2023.&nbsp;<a href="https://www.space.com/odin-space-completes-debris-tracking-demo">space.com</a></li>
+          <li id="src-6" data-content="sources.6">U.S. Naval Research Laboratory. <cite>NRL LARADO instrument to detect lethal orbital debris, integrated on STP satellite</cite>, 2024.&nbsp;<a href="https://www.nrl.navy.mil/Media/News/Article/3887860/nrl-larado-instrument-to-detect-lethal-orbital-debris-integrated-on-stp-satelli/">nrl.navy.mil</a></li>
+          <li id="src-7" data-content="sources.7">Hero photo (hero-earth.jpg): <mark class="check">[CHECK: owner, title and link]</mark></li>
+          <li id="src-8" data-content="sources.8">Debris impact photo (debris-impact.jpg): <mark class="check">[CHECK: owner, title and link]</mark></li>
+          <li id="src-9" data-content="sources.9">CubeSat photo (cubesat-deploy.jpg): <mark class="check">[CHECK: owner, title and link]</mark></li>
+        </ol>
+        <p class="sources__ai" data-content="sources.ai">This website was built with AI assistance (Claude Code). Content was reviewed and edited by Team OrbWeaver.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <div class="site-footer__brand">
+        <img src="images/orbweaver-wordmark-for-dark-sites.svg" width="175" height="24" alt="OrbWeaver" data-content="logo.alt">
+        <p data-content="footer.text">Team OrbWeaver · 2026</p>
+      </div>
+      <a href="#home" data-content="footer.top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
