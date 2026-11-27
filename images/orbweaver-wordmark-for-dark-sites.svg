@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 1020 140" role="img" aria-label="OrbWeaver">
+<g transform="translate(10,0)" fill="none" stroke="#F2F4F8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M56.03,28.19 A42,42 0 0 1 56.03,111.81 M47.97,111.81 A42,42 0 0 1 47.97,28.19" stroke-width="9" stroke-linecap="butt"/>
+<g stroke-width="2.5"><line x1="52" y1="70" x2="85" y2="70"/><line x1="52" y1="70" x2="75.3" y2="93.3"/><line x1="52" y1="70" x2="52" y2="103"/><line x1="52" y1="70" x2="28.7" y2="93.3"/><line x1="52" y1="70" x2="19" y2="70"/><line x1="52" y1="70" x2="28.7" y2="46.7"/><line x1="52" y1="70" x2="52" y2="37"/><line x1="52" y1="70" x2="75.3" y2="46.7"/>
+<polygon points="64,70 60.5,78.5 52,82 43.5,78.5 40,70 43.5,61.5 52,58 60.5,61.5"/><polygon points="75,70 68.3,86.3 52,93 35.7,86.3 29,70 35.7,53.7 52,47 68.3,53.7"/></g>
+<ellipse cx="52" cy="70" rx="111" ry="15" transform="rotate(-12 52 70)" stroke="#8ECAF0" stroke-width="5"/>
+<path d="M160.6,37.9 Q160.6,46.9 169.6,46.9 Q160.6,46.9 160.6,55.9 Q160.6,46.9 151.6,46.9 Q160.6,46.9 160.6,37.9 Z" fill="#FFD23F" stroke="none"/>
+</g>
+<g fill="none" stroke="#F2F4F8" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"><path transform="translate(-12,0)" d="M140.5,28 V112 M153,32.5 H198 A18.75,18.75 0 0 1 198,70 H153 M184,83 L218,112"/><path transform="translate(-24,0)" d="M251.5,28 V112 M264,32.5 H305 A18.75,18.75 0 0 1 323.75,51.25 M264,70 H311 A18.75,18.75 0 0 1 311,107.5 H264"/><path transform="translate(-36,0)" d="M358,28 L385.5,112 M388.6,102.5 L413,28 M416.1,37.5 L440.5,112 M443.6,102.5 L468,28"/><path transform="translate(-48,0)" d="M500.5,28 V112 M513,32.5 H572 M513,70 H562 M513,107.5 H572"/><path transform="translate(-60,0)" d="M600,112 L648,28 M652.96,36.7 L696,112 M628.6,82 H667.4"/><path transform="translate(-72,0)" d="M724,28 L772,112 M820,28 L776.96,103.3"/><path transform="translate(-84,0)" d="M852.5,28 V112 M865,32.5 H924 M865,70 H914 M865,107.5 H924"/><path transform="translate(-96,0)" d="M956.5,28 V112 M969,32.5 H1014 A18.75,18.75 0 0 1 1014,70 H969 M1000,83 L1034,112"/></g>
+</svg>
